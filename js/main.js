@@ -26,10 +26,10 @@ const nav = document.querySelector(".veloce-nav");
 const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 30);
 window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
-const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+const revealObserver = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) { entry.target.classList.add("is-visible"); revealObserver.unobserve(entry.target); }
-}), {threshold:.12});
-document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+}), {threshold:.12}) : null;
+document.querySelectorAll(".reveal").forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add("is-visible"));
 
 document.querySelectorAll(".newsletter-form").forEach(form => form.addEventListener("submit", e => {
   e.preventDefault(); form.nextElementSibling.textContent = "Thanks — you're on the list (demo)."; form.reset();
@@ -88,3 +88,17 @@ if (bookingForm) {
   });
 }
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+// Fetch decorative backgrounds shortly before they enter the viewport.
+const lazyBackgrounds = document.querySelectorAll('[data-lazy-bg]');
+if ('IntersectionObserver' in window) {
+  const backgroundObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('bg-ready');
+        backgroundObserver.unobserve(entry.target);
+      }
+    });
+  }, {rootMargin: '400px 0px'});
+  lazyBackgrounds.forEach(element => backgroundObserver.observe(element));
+}
