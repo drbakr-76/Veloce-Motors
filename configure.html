@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configure Veloce One — Veloce Motors</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="css/style.css" rel="stylesheet"></head><body><div id="site-nav"></div>
+<main class="subpage"><section class="container section-pad pb-4"><p class="eyebrow">YOUR VELOCE. YOUR SIGNATURE.</p><h1 class="section-title">Make it <span>yours.</span></h1><p class="muted">Explore a concept configuration of the Veloce One.</p></section>
+<section class="container pb-5"><div class="config-layout"><div class="config-visual">
+  <div id="configCar" class="config-car"><div class="three-loading"><span class="loading-ring"></span><span>Preparing your Veloce One…</span></div></div>
+  <div class="visual-label"><span>VELOCE ONE / INTERACTIVE 3D</span><span id="visualPaint">OBSIDIAN BLACK</span></div>
+  <div class="view-controls"><button class="view-btn active" data-view="front">Front</button><button class="view-btn" data-view="side">Side</button><button class="view-btn" data-view="rear">Rear</button></div>
+  <div class="drag-hint"><i class="bi bi-arrows-move"></i> DRAG TO ROTATE · SCROLL TO ZOOM</div>
+</div>
+<aside class="config-panel"><div class="d-flex justify-content-between align-items-center"><p class="eyebrow mb-0">CONFIGURATION</p><button class="reset-btn" id="resetConfig"><i class="bi bi-arrow-counterclockwise"></i> Reset</button></div>
+<div class="config-group"><h3>Exterior paint</h3><div class="swatches">
+<button class="swatch active" data-paint="Obsidian Black" data-color="#171b21" style="--swatch:#171b21"><span></span><small>Obsidian Black</small></button>
+<button class="swatch" data-paint="Arctic Silver" data-color="#aeb9c2" style="--swatch:#aeb9c2"><span></span><small>Arctic Silver</small></button>
+<button class="swatch" data-paint="Pearl White" data-color="#e7e7e2" style="--swatch:#e7e7e2"><span></span><small>Pearl White</small></button>
+<button class="swatch" data-paint="Electric Blue" data-color="#245b91" style="--swatch:#245b91"><span></span><small>Electric Blue</small></button>
+<button class="swatch" data-paint="Titanium Grey" data-color="#646c74" style="--swatch:#646c74"><span></span><small>Titanium Grey</small></button>
+<button class="swatch" data-paint="Veloce Green" data-color="#526b3e" style="--swatch:#526b3e"><span></span><small>Veloce Green</small></button></div></div>
+<div class="config-group"><h3>Wheels</h3><div class="wheel-options"><button class="option-btn active" data-wheel="Aero 19-inch" data-price="0"><span class="wheel-icon">◉</span><span>Aero 19-inch</span><small>Included</small></button><button class="option-btn" data-wheel="Sport 20-inch" data-price="1800"><span class="wheel-icon">◉</span><span>Sport 20-inch</span><small>+ $1,800</small></button><button class="option-btn" data-wheel="Performance 21-inch" data-price="3200"><span class="wheel-icon">◉</span><span>Performance 21-inch</span><small>+ $3,200</small></button></div></div>
+<div class="config-group"><h3>Details</h3><label class="toggle-row"><span><strong>Panoramic glass roof</strong><small>Expansive natural light</small></span><input type="checkbox" id="roofToggle"><span class="toggle-ui"></span></label><label class="toggle-row"><span><strong>Dark exterior trim</strong><small>Understated contrast</small></span><input type="checkbox" id="trimToggle"><span class="toggle-ui"></span></label></div>
+<div class="price-summary"><div class="d-flex justify-content-between"><span class="muted">Indicative starting price</span><span>$58,000</span></div><div class="d-flex justify-content-between align-items-end mt-2"><span>Estimated configuration</span><strong id="configPrice">$58,000</strong></div><p class="fine-print mt-2">Fictional concept pricing. Not an offer for sale.</p></div>
+<div class="d-grid gap-2 mt-3"><button class="btn btn-lime" id="saveConfig">Save configuration <i class="bi bi-bookmark"></i></button><a href="test-drive.html" class="btn btn-outline-light rounded-pill">Book a test drive</a><button class="btn btn-text" id="requestQuote">Request a quote <i class="bi bi-arrow-up-right"></i></button></div><p class="config-feedback" id="configFeedback" aria-live="polite"></p>
+</aside></div></section></main><div id="site-footer"></div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script src="js/main.js"></script><script type="module" src="js/vehicle-3d.js"></script></body></html>
